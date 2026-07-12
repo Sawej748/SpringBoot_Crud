@@ -8,14 +8,14 @@ import jakarta.persistence.Id;
 public class Student {
 
     @Id
-    private  long id;
+    private  Long id;
     private String name;
     private int age;
     private String email;
     private String  subject;
     private int rollno;
 
-    public int getAge() {git init
+    public int getAge() {
         return age;
     }
 
