@@ -2,18 +2,22 @@ package com.example.Springboot_crudApplication.Entity;
 
 
 import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 
 @Entity
 public class Student {
 
     @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
     private  Long id;
     private String name;
     private int age;
     private String email;
     private String  subject;
     private int rollno;
+    private boolean deleted;
 
     public int getAge() {
         return age;
@@ -61,5 +65,13 @@ public class Student {
 
     public void setSubject(String subject) {
         this.subject = subject;
+    }
+
+    public boolean isDeleted() {
+        return deleted;
+    }
+
+    public void setDeleted(boolean deleted) {
+        this.deleted = deleted;
     }
 }

@@ -7,11 +7,11 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Objects;
 
 @RestController
 @RequestMapping("/api/students")
 public class StudentController {
-
     //  dependency injection
     private StudentService studentService;
 
@@ -22,6 +22,7 @@ public class StudentController {
     // for create student
     @PostMapping("/create")
     public ResponseEntity<Student> createStudent(@RequestBody Student student) {
+        student.setDeleted(false);
         Student createdStudent = studentService.createStudent(student);
         return ResponseEntity.ok(createdStudent);
     }
@@ -77,6 +78,18 @@ public class StudentController {
         return ResponseEntity.notFound().build();
 
     }
-}
+
+    @PatchMapping("deleted-soft/{id}")
+    public ResponseEntity<Boolean> deleteStudentSoft(@PathVariable Long id){
+        boolean isDeleted =  studentService.deleteStudentSoft(id);
+               if(!isDeleted){
+               return ResponseEntity.notFound().build();
+        }
+
+          return ResponseEntity.ok(true);
+    }
+
+    }
+
 
 

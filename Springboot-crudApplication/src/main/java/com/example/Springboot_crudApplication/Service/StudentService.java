@@ -2,8 +2,6 @@ package com.example.Springboot_crudApplication.Service;
 
 import com.example.Springboot_crudApplication.Entity.Student;
 import com.example.Springboot_crudApplication.Repository.StudentRepository;
-import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.stereotype.Repository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -28,7 +26,8 @@ public class StudentService {
 
     //method for getstudent by id
     public Student getStudent(Long id) {
-        Optional<Student> studentResp = studentRepository.findById(id);
+        Optional<Student> studentResp = studentRepository.findByIdAndDeletedIsFalse(id);
+
         if (studentResp.isPresent()) {
             return studentResp.get();
         }
@@ -37,13 +36,15 @@ public class StudentService {
 
     // method for getAll student
     public List<Student> getAllStudent() {
-        List<Student> studentList = studentRepository.findAll();
+        List<Student> studentList = studentRepository.findByDeletedIsFalse();
+        // method + feild + condition
         return studentList;
     }
 
     // method for upadate student by id
     public Student updateStudent(Long id,Student studentReq) {
-        Optional<Student> existingStudent = studentRepository.findById(id);
+        Optional<Student> existingStudent = studentRepository.findByIdAndDeletedIsFalse(id);
+
         if(existingStudent.isEmpty()){
             return null;
         }
@@ -53,6 +54,7 @@ public class StudentService {
         studentToSave.setEmail(studentReq.getEmail());
         studentToSave.setRollno(studentReq.getRollno());
         studentToSave.setSubject(studentReq.getSubject());
+        studentToSave.setDeleted(false);
         return  studentRepository.save(studentToSave);
 
     }
@@ -75,5 +77,27 @@ public class StudentService {
         return "deleted successfully";
 
     }
+
+    // method for  soft delete
+    public boolean deleteStudentSoft(Long id){
+
+        Optional<Student> existingStudent = studentRepository.findByIdAndDeletedIsFalse(id);
+
+
+        if(existingStudent.isEmpty()){
+            return false;
+        }
+
+        Student studentToSave = existingStudent.get();
+
+        studentToSave.setDeleted(true);
+
+        studentRepository.save(studentToSave);
+
+        return true;
+    }
+
+
+
 }
 
