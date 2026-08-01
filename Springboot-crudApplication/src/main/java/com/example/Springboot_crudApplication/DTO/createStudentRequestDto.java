@@ -5,15 +5,22 @@ import org.aspectj.bridge.Message;
 
 public class createStudentRequestDto {
 
-    @NotBlank
+    @NotBlank(message = "name cannot be blank / null or empty")
+    @Size(min = 2 ,  max = 50 , message = "name character must be 2 to  50")
     private String name;
-    @Min(value=18)
+
+    @NotNull(message = "age is required")
+    @Min(value=14,message = "student age must be atleast 14 years")
     private int age;
-    @Email
+
+    @NotBlank(message = "email cannot be blank")
+    @Email(message = "email must be valid")
     private String email;
+
     @NotBlank
     private String  subject;
-    @NotNull
+
+    @NotNull(message = "rollno is required")
     private int rollno;
 
     public int getAge() {
